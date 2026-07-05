@@ -1,0 +1,39 @@
+const mongo = require("mongoose");
+const userschema = new mongo.Schema({
+   username:{
+    type:String,
+    unique:true,
+    require:true
+   },
+   password:{
+    type:String,
+    require:true
+   },
+   email:{
+    type:String,
+    unique:true,
+    require:true
+   },
+   credits:{
+      type:Number,
+      default:5
+   },
+   voiceprint:{
+      type:[Number],
+      default:null
+   },
+   isVoiceEnroll:{
+      type:Boolean,
+      default:false
+   },
+   otp:{
+      type:String,
+      default:null
+   },
+   otpExpiry:{
+      type:Date,
+      default:null
+   }
+});
+const User = mongo.model("user",userschema);
+module.exports=User;
